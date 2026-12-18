@@ -1,12 +1,12 @@
 # Test strategy and evaluation protocol
 
-All suites, sample sizes and thresholds below are **planned**. No application tests, performance measurements or model benchmarks exist in Phase 0. Use [acceptance criteria](ACCEPTANCE_CRITERIA.md) to decide what can be released and the [risk register](RISK_AND_SAFETY.md) to prioritize negative cases.
+T01 is implemented in the [isolated verification script](../scripts/verify.py). The [Phase 1 walkthrough](PHASE_1.md) records its evidence and boundaries. T02–T10 and model thresholds remain planned. Use [acceptance criteria](ACCEPTANCE_CRITERIA.md) to decide what can be released and the [risk register](RISK_AND_SAFETY.md) to prioritize negative cases.
 
 ## Test layers and execution
 
 | Suite | Exercise | Oracle and retained evidence |
 | --- | --- | --- |
-| T01 Foundation | Fresh checkout, locked install, formatting, static types, migration from empty and prior schema, readiness, dependency outage and recovery | Linux CI logs, migration revision, response assertions, redacted setup transcript |
+| T01 Foundation | React status states, API error contract, logging redaction, same-origin proxy, fresh checkout, locked install, formatting, static types, migration from empty and prior schema, readiness, dependency outage and recovery | Linux CI logs, migration revision, response assertions, redacted setup transcript |
 | T02 Access | Real OIDC login and logout, forged or expired session, CSRF, actor A against B, policy with missing context, direct SQL under runtime role, pooled connection reuse | Actor × action × resource decision table, denied read and write checks, minimal audit events |
 | T03 Ingestion | Golden CSV, late correction, changed hash, duplicates, absent values, malformed file, parser limits, Unicode, offset and unit properties, concurrent replay | Independently computed expected rows, exact decimal invariants, reconciled counts and transaction rollback |
 | T04 Product | Component and browser tests for import, filters, chart/table equality, source, export, deletion, empty and unavailable states | Contract diff, Playwright trace using synthetic fixtures, keyboard and accessibility review |

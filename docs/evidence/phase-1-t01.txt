@@ -1,0 +1,101 @@
+f
+f
+Empty database confirmed
+Alembic upgrade head
+t
+Alembic downgrade base
+f
+Alembic upgrade head
+0001
+Python 3.13.18
+v24.24.0
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)
+Denied CREATE SCHEMA forbidden
+Denied CREATE TABLE app.forbidden(id int)
+Denied CREATE TABLE public.forbidden(id int)
+Denied CREATE TEMP TABLE forbidden(id int)
+Denied ALTER TABLE public.alembic_version ADD COLUMN forbidden int
+Denied DELETE FROM public.alembic_version
+Runtime revision read and role restrictions passed
+warning: `uv audit` is experimental and may change without warning. Pass `--preview-features audit-command` to disable this warning.
+Resolved 42 packages in 1ms
+Found no known vulnerabilities and no adverse project statuses in 41 packages
+All checks passed!
+8 files already formatted
+Success: no issues found in 6 source files
+....                                                                     [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       0      0   100%
+app/database.py      20      0   100%
+app/main.py          74      0   100%
+-------------------------------------
+TOTAL                94      0   100%
+Required test coverage of 80% reached. Total coverage: 100.00%
+4 passed in 1.41s
+found 0 vulnerabilities
+
+> healthbridge-web@0.1.0 lint
+> eslint src && prettier --check src *.ts *.json index.html
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> healthbridge-web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> healthbridge-web@0.1.0 test
+> vitest run --coverage
+
+
+ RUN  v4.1.12 /web
+      Coverage enabled with v8
+
+ ✓ src/Status.test.tsx (2 tests) 178ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:18:58
+   Duration  763ms (transform 46ms, setup 0ms, import 120ms, tests 178ms, environment 303ms)
+
+ % Coverage report from v8
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+------------|---------|----------|---------|---------|-------------------
+All files   |     100 |    94.73 |     100 |     100 |
+ Status.tsx |     100 |    94.73 |     100 |     100 | 40
+------------|---------|----------|---------|---------|-------------------
+
+> healthbridge-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 29 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.28 kB
+dist/assets/index-D4A4U4Ja.css    1.70 kB │ gzip:  0.81 kB
+dist/assets/index-DSNsWK4q.js   224.63 kB │ gzip: 70.28 kB
+✓ built in 572ms
+127.0.0.1:32772
+127.0.0.1:32771
+http://127.0.0.1:32772 HTTP 200 after 0.27s
+http://127.0.0.1:32772/openapi.json HTTP 200 after 0.16s
+http://127.0.0.1:32771/health/live HTTP 200 after 0.00s
+http://127.0.0.1:32772/health/ready HTTP 200 after 0.05s
+http://127.0.0.1:32771/not-a-route HTTP 404 after 0.00s
+95025570
+Stopping PostgreSQL
+http://127.0.0.1:32771/health/ready HTTP 503 after 3.33s
+http://127.0.0.1:32771/health/live HTTP 200 after 0.02s
+http://127.0.0.1:32772/health/ready HTTP 503 after 3.33s
+Restoring PostgreSQL
+http://127.0.0.1:32771/health/ready HTTP 200 after 0.01s
+http://127.0.0.1:32772/health/ready HTTP 200 after 0.01s
+95025570
+PASS T01: migrations, permissions, quality checks, proxy, outage and recovery

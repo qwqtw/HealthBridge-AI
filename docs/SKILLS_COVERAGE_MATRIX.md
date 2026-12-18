@@ -1,6 +1,15 @@
 # Skills coverage and portfolio evidence
 
-This matrix translates typical role responsibilities into demonstrations a reviewer can inspect. The responsibilities reflect the project's target roles. **Phase 0 evidence consists of the linked design documents and environment inspection only.** The implementation evidence below is required future work. Replace each planned proof with a stable commit, CI run or sanitized report link when it exists.
+This matrix translates typical role responsibilities into demonstrations a reviewer can inspect. The responsibilities reflect the project's target roles. The Phase 1 table links actual implementation evidence. The broader target matrix remains a plan until each gate is verified.
+
+## Verified Phase 1 work
+
+| Target skills | Requirement and hazard | Implementation and test evidence |
+| --- | --- | --- |
+| Full-stack development · typed API and responsive client | R08 · H09 | [React status](../web/src/Status.tsx), [component tests](../web/src/Status.test.tsx), [FastAPI probes](../backend/app/main.py) and [API tests](../backend/tests/test_api.py) |
+| Data engineering · schema lifecycle and least privilege | R08, R09 · H08, H10 | [Role bootstrap](../infra/init.sql), [Alembic revision](../backend/migrations/versions/0001_foundation.py), [real privilege denials](../backend/tests/permissions.py) |
+| QA automation · failure injection and recovery | R08 · H09 | [T01 isolated outage drill](../scripts/verify.py) and [AC-01 evidence](PHASE_1.md) |
+| Platform engineering · reproducible builds and CI | R08 · H11 | [Compose](../compose.yaml), [workflow](../.github/workflows/ci.yml), [uv lock](../backend/uv.lock) and [npm lock](../web/package-lock.json). Hosted Actions remains unverified. |
 
 ## Job requirement to implementation
 

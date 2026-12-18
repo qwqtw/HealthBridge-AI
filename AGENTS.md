@@ -2,7 +2,7 @@
 
 HealthBridge AI is a consumer-first digital health portfolio project. Start with [product requirements](docs/PRODUCT_REQUIREMENTS.md), then find the active phase in the [roadmap](docs/DEVELOPMENT_ROADMAP.md) and its gates in [acceptance criteria](docs/ACCEPTANCE_CRITERIA.md).
 
-**Repository state at Phase 0** — design and environment inspection only. There is no runnable application, test suite, benchmark or deployment yet. Start implementation only on a subsequent request. Update this statement when the first executable slice lands.
+**Phase 1** provides a runnable local foundation. Read [setup instructions](README.md) and [Phase 1 evidence](docs/PHASE_1.md). Run the isolated T01 drill with `py scripts/verify.py`. Never run outage tests against the ordinary development database. Do not begin P2 until Phase 1 review and a subsequent user request.
 
 ## Before a change
 

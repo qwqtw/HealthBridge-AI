@@ -1,6 +1,6 @@
 # Acceptance criteria and release decisions
 
-The [roadmap](DEVELOPMENT_ROADMAP.md) sequences delivery. This document defines observable pass conditions. The [test strategy](TEST_STRATEGY.md) is the source for test protocols and numerical targets. Thresholds are proposed before measurement. **No P1–P10 gate has been run or passed in Phase 0.**
+The [roadmap](DEVELOPMENT_ROADMAP.md) sequences delivery. This document defines observable pass conditions. The [test strategy](TEST_STRATEGY.md) is the source for test protocols and numerical targets. **AC-01 passed locally. AC-02 through AC-10 are unexecuted.**
 
 ## How to record a decision
 
@@ -13,7 +13,7 @@ A phase passes only when all mandatory checks and applicable earlier regressions
 | Gate | Requirements | Principal hazards | Verification | Necessary evidence |
 | --- | --- | --- | --- | --- |
 | AC-00 · Blueprint | R01–R10 | H01–H12 | Documentation inspection | Ten files, verified links, traceability, workstation inventory and review decisions |
-| AC-01 · Foundation | R08 | H09, H11 | T01 | Clean build, migration and database outage transcript |
+| AC-01 · Foundation | R08, R09 | H08, H09, H10, H11 | T01 | Clean build, migration and database outage transcript |
 | AC-02 · Access | R02, R09 | H01, H08 | T02, T04 | Two-owner policy matrix and browser trace |
 | AC-03 · Records | R01, R02, R09 | H01, H02, H08, H12 | T03, T04, T09 | Reconciliation, correction history, export and deletion evidence |
 | AC-04 · Automation | R05, R08, R09 | H01, H07, H09 | T05 | Job transitions, effect receipts, review and recovery traces |
@@ -34,13 +34,17 @@ A phase passes only when all mandatory checks and applicable earlier regressions
 
 ### AC-01 — Foundation
 
+**Local result · pass · 17 December 2026.** Code `bb8c43a`, R08 and R09, H08–H11. The [T01 transcript](evidence/phase-1-t01.txt) and [engineering review](PHASE_1.md) cover the empty-volume install, role denials, process continuity, automated tests, dependency checks and manual browser check. The first attempt failed on Windows console encoding and the corrected cold run passed. Local workflow lint passed. A hosted run and independent user review are outstanding. No remote publication or P2 work was performed.
+
 - A clean Linux run from committed locks builds the API and database environment, applies migrations from empty, verifies the expected revision and repeats without unintended changes. A disposable migration reversal and reapplication preserves the declared schema contract.
 - Runtime credentials can execute a real query but cannot create or alter application tables. Missing required configuration stops startup with a safe message. Liveness reveals no dependency details.
 - Stop PostgreSQL and observe readiness change from 200 to 503 within 10 seconds while liveness stays 200. Restore it and observe readiness return to 200 within 60 seconds of database availability without restarting the API. Record CI and workstation results separately.
 
+- Build and test the locked React client under Node 24. Probe the API through its same-origin proxy. Verify safe errors, request IDs, structured redaction, OpenAPI, secret exclusions and repeatable container setup. Run both quality suites and validate the CI workflow. Record hosted CI execution separately.
+
 ### AC-02 — Access
 
-- Owners A and B see only their own resources. Anonymous, expired, forged, CSRF-invalid and cross-workspace attempts expose no protected content and cause no unauthorized write.
+- Owner A can inspect a seeded measurement and its source in the browser. Owners A and B see only their own resources. Anonymous, expired, forged, CSRF-invalid and cross-workspace attempts expose no protected content and cause no unauthorized write.
 - Direct SQL under the runtime role with absent or wrong scope cannot read or insert protected rows. Reused connections do not inherit prior context. Authorized and denied operations produce minimal audit evidence. Logout invalidates the old session.
 
 ### AC-03 — Consumer record integrity

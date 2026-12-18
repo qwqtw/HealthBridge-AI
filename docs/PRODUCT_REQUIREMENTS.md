@@ -23,6 +23,10 @@ The demonstration uses simulated people and records. The consumer selects approv
 
 These configurations share contracts and a codebase. They do not require separate deployments or product forks.
 
+## Earliest demonstration
+
+P1 connects the React status screen through the API to a migrated database. P2 pairs identity and isolation with one read-only synthetic measurement and its source, exercised from browser to database. P3 adds import and the full history journey. Keep P2 small enough to demonstrate the product before building automation or inference.
+
 ## A demonstrable journey
 
 1. Sign in as synthetic owner A and choose a sample lab file. See accepted, repeated and quarantined rows with reason codes. Repeating the import leaves the timeline unchanged.
@@ -40,7 +44,7 @@ The IDs below are stable. A feature becomes demonstrable only after its [accepta
 | --- | --- | --- |
 | R01 | **M1 Integration and ETL.** Register permitted sources, validate file and row contracts, normalize units and times, reconcile duplicates and corrections, classify failures and retain lineage. | P3 mixed-file reconciliation |
 | R02 | **M2 Personal product.** Provide authenticated responsive timeline, accessible table alternative, date filters, detail, correction history, personal export and deletion. Distinguish no data, missing data, errors and in-progress actions. | P2 identity, P3 complete journey |
-| R03 | **M3 Biomedical analytics.** Show comparable serial measurements, gaps, sample counts and descriptive change. In an offline study compare next-measurement estimation with a simple baseline, including sampling bias and uncertainty. | P6 study and consumer summary |
+| R03 | **M3 Biomedical analytics.** Use measurement-agnostic analytics for laboratory, vital-sign and wearable series. Show comparable serial measurements, gaps, sample counts and descriptive change. In an offline study compare next-measurement estimation with a simple baseline, including sampling bias and uncertainty. | P6 study and consumer summary |
 | R04 | **M4 Document intelligence.** Process approved text reports, recognize negation and historical mentions, return source-linked fields, retrieve authorized evidence and evaluate a local generator for bounded factual answers. | P7 baseline, P8 candidate |
 | R05 | **M5 Workflow automation.** Version event rules, evaluate typed conditions, run durable asynchronous steps, retry transient failures, expose state, wait for an authorized human and support controlled replay. | P4 two configurations, P8 draft review |
 | R06 | **M6 Evaluation and safety.** Version examples and gold labels, freeze splits and scoring rules, compare baselines with candidates, run adversarial tests and enforce release decisions independently of the model. | P6 study controls, P7 harness, P8 decision |
@@ -55,6 +59,10 @@ The IDs below are stable. A feature becomes demonstrable only after its [accepta
 - **Accessibility** means a keyboard user can operate the main journeys, read values without a chart and recover from validation errors. Check focus, labels, status announcements and contrast against selected [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/). A scan alone cannot establish conformance.
 - **Safety** means users can distinguish source, calculation, draft and abstention. A failed model, validator or optional module must leave existing authorized records readable.
 - **Quality evidence** includes negative controls, latency distributions under a declared load, recovery timings and confidence intervals. [Test strategy](TEST_STRATEGY.md) defines the experiments. Targets are provisional engineering decisions, with no measured results in Phase 0.
+
+## Phase 1 traceability
+
+R08 covers the M8 runtime, M2 status screen and automated delivery checks. R09 begins with restricted secrets, database roles and safe errors. Ownership, patient data and row policies are deliberately deferred. [T01](../scripts/verify.py) exercises AC-01 against H08, H09, H10 and H11. The [walkthrough](PHASE_1.md) connects the tested source to the [career evidence](SKILLS_COVERAGE_MATRIX.md).
 
 ## Scope decisions and questions
 

@@ -1,6 +1,6 @@
 # Development roadmap
 
-**Phase 0 is documentation only.** P1–P10 are proposals. Each phase has an independent test entry point, expected result and evidence package. Reuse earlier verified contracts and run only the services needed for the current test. No delivery dates or performance results are assumed.
+**Phase 1 passed local verification.** See the [walkthrough and evidence](PHASE_1.md). Hosted CI is unverified. P2–P10 remain planned pending review. Each phase has an independent test entry point, expected result and evidence package. Reuse earlier verified contracts and run only the services needed for the current test.
 
 ## Order and checkpoints
 
@@ -14,7 +14,7 @@ P3 + P5 → P9 professional review (optional)
 P5 + P6 + P8 → P10 private staging and recovery
 ```
 
-P3 is the first complete consumer demonstration. P4–P8 build the eight-module portfolio. P9 can be omitted without blocking P10. P10 must also test P9 if sharing is enabled. Each phase inherits relevant earlier regression gates. Record the commit, versions, commands, actual results and limitations required by [acceptance criteria](ACCEPTANCE_CRITERIA.md). Close a phase only when all its mandatory gates pass.
+P2 demonstrates one protected measurement end to end. P3 completes the consumer import journey. P4–P8 build the eight-module portfolio. P9 can be omitted without blocking P10. P10 must also test P9 if sharing is enabled. Each phase inherits relevant earlier regression gates. Record the commit, versions, commands, actual results and limitations required by [acceptance criteria](ACCEPTANCE_CRITERIA.md). Close a phase only when all its mandatory gates pass.
 
 ## P0 — Blueprint and readiness
 
@@ -25,21 +25,23 @@ P3 is the first complete consumer demonstration. P4–P8 build the eight-module 
 - **Acceptance.** AC-00. Distinguish measured environment facts, design proposals, unverified dependencies and unresolved questions.
 - **Completion.** Hand over the reviewed blueprint with no application scaffold, installations or benchmark claims. An identified workstation gap does not invalidate the design review.
 
-## P1 — Reproducible backend foundation
+## P1 — Reproducible full-stack foundation
 
-- **Deliverables.** Python 3.13 project and uv lock, typed configuration with safe example values, FastAPI liveness and readiness probes, Dockerfile, Compose API and PostgreSQL 17, initial schema and restricted runtime role, Alembic migrations, lint, types, pytest and GitHub Actions. Document clean PowerShell setup and teardown for a disposable database.
-- **Dependencies.** P0. A supported Linux container engine locally or in CI. Resolve the [Windows support and engine gaps](TECH_STACK.md) before claiming local reproduction.
+**Local checkpoint · 17 December 2026.** The [cold T01 run](evidence/phase-1-t01.txt) passed against code commit `bb8c43a`. A separate browser check verified the status page and API docs. No changes were pushed. Retain the Windows servicing issue and the first hosted CI run as open follow-ups.
+
+- **Deliverables.** React and TypeScript status screen with a Node 24 lockfile, structured logs, safe API errors, OpenAPI, Python 3.13 project and uv lock, typed configuration with safe example values, FastAPI liveness and readiness probes, Dockerfile, Compose API and PostgreSQL 17, initial schema and restricted runtime role, Alembic migrations, lint, types, pytest and GitHub Actions. Document clean PowerShell setup and teardown for a disposable database.
+- **Dependencies.** P0 and a running Linux container engine locally or in CI. Report the [Windows servicing status](TECH_STACK.md) separately from execution on the inspected machine.
 - **Technical concepts.** Reproducible builds, least privilege, database lifecycle, bounded health probes, CI and failure isolation.
 - **Verification.** T01 on a clean runner. Build from locks, migrate an empty database, verify the migration version and actual runtime query, rerun migrations, interrupt PostgreSQL and bring it back. Prove the runtime role cannot change schema. Run the same sequence on the target workstation when ready.
 - **Acceptance.** AC-01. Liveness stays healthy while database readiness changes from 200 to 503 and back to 200 without manual API restart. No credentials in output.
-- **Completion.** Archive clean build, CI and recovery evidence. Track Windows reproduction independently if only CI is available. No users, health records, React app, Redis, HAPI, worker, model or cloud resources in this phase.
+- **Completion.** Archive the clean build and recovery results, workflow validation and hosted execution status. Track Windows reproduction independently if only CI is available. No users, health records, Redis, HAPI, worker, model or cloud resources in this phase.
 
 ## P2 — Protected personal workspace
 
-- **Deliverables.** React and TypeScript client, same-origin API client, development OIDC issuer, two synthetic owners, session lifecycle, empty personal workspace, access policy, forced row security and minimal audit trail.
+- **Deliverables.** React and TypeScript client, same-origin API client, development OIDC issuer, two synthetic owners, session lifecycle, personal workspace with one read-only synthetic measurement and source detail, access policy, forced row security and minimal audit trail.
 - **Dependencies.** P1, supported Node 24 toolchain and private development identity container.
 - **Technical concepts.** Authorization code flow, PKCE, session and CSRF protection, scoped database transactions, accessible navigation and typed API contracts.
-- **Verification.** T02 and the sign-in portion of T04. Authenticate both users, swap IDs, reuse pooled connections after failures, submit an invalid CSRF token, expire a session and sign out.
+- **Verification.** T02 and the sign-in portion of T04. Read the seeded measurement in the browser and confirm its source. Authenticate both users, swap IDs, reuse pooled connections after failures, submit an invalid CSRF token, expire a session and sign out.
 - **Acceptance.** AC-02. Both owners can use their own space. Every unauthorized probe fails without disclosing another owner's data.
 - **Completion.** Retain the policy matrix, audit sample and browser results. Session and permission checks are reusable by subsequent modules.
 

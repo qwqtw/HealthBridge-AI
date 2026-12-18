@@ -2,7 +2,7 @@
 
 **Intended use** is personal record organization, source inspection and workflow demonstration on approved synthetic examples. Descriptive analytics explain data. Offline experiments quantify technical performance. The system does not diagnose, triage, estimate a user's disease risk, recommend treatment, issue emergency alerts or make clinical decisions. A trained human reviewing a draft does not extend this intended use.
 
-This is a design-stage risk register. Priorities reflect plausible consequence and exposure. Probability has not been measured and no control has been verified in software. This document makes no regulatory classification, privacy certification or claim of clinical validation. Real-data use would require a separate intended-use, jurisdiction, privacy, security and clinical assurance assessment.
+This is a design-stage risk register. Priorities reflect plausible consequence and exposure. Probability has not been measured. Only the controls in the Phase 1 review below have implementation evidence. This document makes no regulatory classification, privacy certification or claim of clinical validation. Real-data use would require a separate intended-use, jurisdiction, privacy, security and clinical assurance assessment.
 
 ## Safety invariants
 
@@ -30,6 +30,17 @@ This is a design-stage risk register. Priorities reflect plausible consequence a
 | H10 · Critical · Operations | A migration or restore loses records, revives access or repeats actions. | Additive migrations, private backups, separate deletion ledger, invalidation of restored sessions and grants, staged cutover and reconciled receipts. | Freeze writes, restore in isolation and validate before reopening. Recovery targets need repeated drills. T09, T10. |
 | H11 · High · Supply chain | A malicious archive, dependency or model introduces code execution or license exposure. | Approved manifests, bounded plain-text formats, pinned digests, dependency and image scans, safe weight formats and disabled remote model code. | Reject or isolate the artifact and rebuild from reviewed inputs. Upstream compromise remains possible. T01, T03, T08, T10. |
 | H12 · High · Product | A chart, stale draft or inaccessible cue obscures uncertainty and users over-trust the result. | Plain labels, collection and issue times, table equivalent, keyboard access and visible withdrawn states. | Suppress stale summaries and provide a source-only view. Usability still needs observation. T04, T08. |
+
+## Phase 1 control review
+
+| Hazard | Control and test | Residual exposure |
+| --- | --- | --- |
+| H08 · R09 | [API tests](../backend/tests/test_api.py) check redaction, secret errors, request IDs and disabled production docs. [Permission checks](../backend/tests/permissions.py) challenge runtime authority. | Development secrets are local files. A Docker administrator can read them. No user isolation or audit ledger exists yet. |
+| H09 · R08 | [T01](../scripts/verify.py) exercises real database shutdown and restart with separate probes and an unchanged API process. | A stopped database does not cover every form of network partition or resource exhaustion. |
+| H10 · R08 | [Migration 0001](../backend/migrations/versions/0001_foundation.py) creates an empty schema and uses a restrictive downgrade. T01 reverses and reapplies it on disposable storage. | No data-bearing rollback or backup restoration has been proven. |
+| H11 · R08 | [CI](../.github/workflows/ci.yml) checks workflow syntax, credentials, dependency advisories and locked builds. | Signature scanning has false negatives. Base image vulnerability analysis and hosted CI execution require separate evidence. |
+
+See the [Phase 1 decision](PHASE_1.md) for results. All wider mitigations below are design requirements.
 
 ## Controls at trust boundaries
 

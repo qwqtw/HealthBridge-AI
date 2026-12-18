@@ -1,8 +1,14 @@
 # Technology decisions and Windows readiness
 
-**Assessment date — 17 December 2026.** This is a proposed stack and a read-only inventory of the current workstation. No dependency installation, configuration change, image pull, service startup, cloud operation or application build was performed.
+**Assessment date — 17 December 2026.** The original Phase 0 assessment covered stack selection and read-only inventory. That inspection preceded the Phase 1 builds below.
 
-## Local readiness
+## Phase 1 update · 17 December 2026
+
+Docker Desktop was started after the original inventory. Server 29.8.2 reported Linux/amd64 under Compose 5.5.1. Local execution succeeded on this workstation despite the OS servicing gap. The host still resolves Node 23.3.0. Use the pinned container with Node 24.24.0 now and migrate native tooling to Node 24 LTS after approval. No host runtime or OS installation was made.
+
+Before locking, uv resolved the CPython 3.13 wheel set in a project virtual environment. The Starlette test client deprecated its older HTTP transport, so the replacement httpx2 dependency also went through a dry run before the final lock. See [actual local verification](PHASE_1.md) and [setup](../README.md) for current commands.
+
+## Original Phase 0 inventory
 
 | Component | Observed | Consequence and action |
 | --- | --- | --- |
@@ -12,7 +18,7 @@
 | Python | `py` and `python` default to 3.11.9. pip 24.3.1. uv 0.13.7 also finds CPython 3.13.18. The 3.13 interpreter ran and imported venv and ssl. | **Ready with explicit selection.** Pin 3.13 for the project. Avoid the implicit 3.11 interpreter. Resolve package compatibility under locks in P1 and the ML phase. |
 | WSL | WSL 3.0.5.0. Ubuntu running on WSL 2. The docker-desktop WSL 2 distribution was stopped. | WSL is present. Distribution version 2 and WSL package version are distinct. |
 | Docker | Desktop 4.94.0.241994, CLI 29.8.2, Compose v5.5.1. Active context `desktop-linux`. Missing Linux engine named pipe, no running Desktop backend observed and Desktop status unavailable. | **Local integration blocked.** Start Desktop when ready on a supported host, then verify the server reports `linux`. Engine version, available images, container connectivity and resource allocation remain unknown. No evidence that reinstallation is necessary. |
-| Frontend | Active Node.js 23.3.0 and npm 10.8.0. No nvm, fnm, Volta or global tsc found on PATH. | **Frontend runtime gap by P2.** [Node.js releases](https://nodejs.org/en/about/previous-releases) lists 23 as EOL and 24 as LTS. Use a pinned Node 24 container or an approved host LTS installation. Install TypeScript in the project when the client exists. |
+| Frontend | Active Node.js 23.3.0 and npm 10.8.0. No nvm, fnm, Volta or global tsc found on PATH. | **Frontend runtime gap for native P1 development.** [Node.js releases](https://nodejs.org/en/about/previous-releases) lists 23 as EOL and 24 as LTS. Use a pinned Node 24 container or an approved host LTS installation. Install TypeScript in the project when the client exists. |
 | Data and exchange | `psql`, `redis-cli` and `java` were absent from PATH. | Host tools are optional. Plan containerized PostgreSQL, Redis and HAPI. Image presence and server health were not verifiable with the engine stopped. No host Java build is planned. |
 
 A supported Linux CI runner can exercise P1 while local readiness is addressed. Report CI and Windows reproduction separately. A CI pass cannot establish this workstation's readiness. The Docker connection failure does not establish its cause beyond the unavailable endpoint.
@@ -38,7 +44,7 @@ docker compose version
 docker version --format '{{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
 ```
 
-For P1 require a responding Linux server and a real PostgreSQL transaction from the application container. P2 adds the supported frontend runtime and identity service. Verify a Node container inside that container, even if the host still resolves 23. No Phase 0 startup command exists.
+For P1 require a responding Linux server and a real PostgreSQL transaction from the application container. P1 now includes the supported frontend runtime in Docker. P2 adds the identity service. Verify a Node container inside that container, even if the host still resolves 23. No Phase 0 startup command exists.
 
 ## One primary stack
 
