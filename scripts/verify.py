@@ -104,7 +104,7 @@ def main() -> None:
     migrate("upgrade", "head")
     # Normal startup applies head again to check idempotence.
     compose("up", "-d", "--wait", "--wait-timeout", "100")
-    assert db_scalar("SELECT version_num FROM public.alembic_version") == "0001"
+    assert db_scalar("SELECT version_num FROM public.alembic_version") == "0002"
     compose("exec", "-T", "api", "python", "--version")
     compose("exec", "-T", "web", "node", "--version")
     compose("exec", "-T", "db", "postgres", "--version")
@@ -115,17 +115,25 @@ def main() -> None:
         "sh",
         "-ec",
         "test -s /run/secrets/runtime && test ! -e /run/secrets/migrator "
-        "&& test ! -e /run/secrets/postgres",
+        "&& test ! -e /run/secrets/postgres && test ! -e /run/secrets/avery && test ! -e /run/secrets/jordan",
     )
     compose("exec", "-T", "api", "python", "-m", "tests.permissions")
     compose(
-        "exec",
+        "run",
+        "--rm",
+        "--no-deps",
         "-T",
+        "-e",
+        "HB_INTEGRATION=1",
+        "-v",
+        f"{ROOT / '.secrets' / 'avery'}:/run/secrets/avery:ro",
+        "-v",
+        f"{ROOT / '.secrets' / 'jordan'}:/run/secrets/jordan:ro",
         "api",
         "sh",
         "-ec",
         "uv audit --locked && ruff check . && ruff format --check . && mypy app tests && "
-        "python -m pytest -q --cov=app --cov-fail-under=80",
+        "python -m pytest -v --cov=app --cov-fail-under=80",
     )
     compose(
         "run",
@@ -134,8 +142,11 @@ def main() -> None:
         "web",
         "sh",
         "-ec",
-        "npm audit && npm run lint && npm run typecheck && npm test && npm run build",
+        "npm audit && npm run contract && npm run lint && npm run typecheck && npm test && npm run build",
     )
+    compose("run", "--rm", "--no-deps", "migrate", "python", "-m", "tests.constraints")
+    compose("build", "--quiet", "browser")
+    compose("run", "--rm", "--no-deps", "browser")
     web = "http://" + compose("port", "web", "5173")
     api = "http://" + compose("port", "api", "8000")
     assert b"HealthBridge AI" in get(web, 200)
@@ -166,7 +177,7 @@ def main() -> None:
     get(web + "/health/ready", 200)
     assert started == process()
     print(
-        "PASS T01: migrations, permissions, quality checks, proxy, outage and recovery"
+        "PASS T01/T02: migrations, permissions, quality, identity, isolation, browser, outage and recovery"
     )
 
 
@@ -179,4 +190,4 @@ if __name__ == "__main__":
         raise
     finally:
         # PROJECT is generated above and never comes from an argument or .env.
-        compose("down", "--volumes", "--rmi", "local")
+        compose("--profile", "checks", "down", "--volumes", "--rmi", "local")

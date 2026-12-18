@@ -12,11 +12,13 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import Engine
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
 from app.database import connect_engine, ready
+from app.workspace import router
 
 logger = logging.getLogger("healthbridge.requests")
 logger.setLevel(logging.INFO)
@@ -64,16 +66,28 @@ def create_app() -> FastAPI:
         redoc_url=None,
     )
 
+    app.state.environment = config.env
+    app.include_router(router)
+
     @app.middleware("http")
     async def observe(request: Request, call_next: RequestResponseEndpoint) -> Response:
         start = monotonic()
         request.state.request_id = uuid4().hex
         try:
-            response = await call_next(request)
+            if (
+                config.env == "production"
+                and request.url.scheme != "https"
+                and request.url.path.startswith("/api/")
+            ):
+                response: Response = error(request, 403, "https_required")
+            else:
+                response = await call_next(request)
         except Exception:
             response = error(request, 500, "internal_error")
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
         logger.info(
             json.dumps(
                 {
@@ -87,14 +101,23 @@ def create_app() -> FastAPI:
         )
         return response
 
+    @app.exception_handler(SQLAlchemyError)
+    async def unavailable(request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        return error(request, 503, "unavailable")
+
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
         result = error(
             request,
             exc.status_code,
-            {404: "not_found", 405: "method_not_allowed", 503: "unavailable"}.get(
-                exc.status_code, "request_error"
-            ),
+            {
+                401: "authentication_required",
+                403: "forbidden",
+                429: "try_later",
+                404: "not_found",
+                405: "method_not_allowed",
+                503: "unavailable",
+            }.get(exc.status_code, "request_error"),
         )
         if exc.headers:
             result.headers.update(exc.headers)

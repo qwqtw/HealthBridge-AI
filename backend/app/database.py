@@ -39,7 +39,7 @@ def ready(engine: Engine) -> bool:
                 connection.scalar(
                     text("SELECT version_num FROM public.alembic_version")
                 )
-                == "0001"
+                == "0002"
             )
     except SQLAlchemyError:
         return False

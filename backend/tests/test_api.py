@@ -24,7 +24,7 @@ def test_contract(engine: MagicMock) -> None:
     with TestClient(create_app()) as client:
         assert client.get("/health/live").json() == {"status": "ok"}
         engine.connect.assert_not_called()
-        conn.scalar.return_value = "0001"
+        conn.scalar.return_value = "0002"
         assert client.get("/health/ready").status_code == 200
         conn.scalar.return_value = "stale"
         assert client.get("/health/ready").status_code == 503
@@ -71,6 +71,7 @@ def test_configuration(engine: MagicMock, monkeypatch: pytest.MonkeyPatch) -> No
         create_app()
     monkeypatch.setenv("HB_ENV", "production")
     with TestClient(create_app()) as client:
+        assert client.get("/api/v1/me").status_code == 403
         assert client.get("/docs").status_code == 404
         assert client.get("/openapi.json").status_code == 404
 

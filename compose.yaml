@@ -16,8 +16,10 @@ services:
       retries: 30
   migrate:
     build: ./backend
-    secrets: [migrator]
-    command: ["alembic", "upgrade", "head"]
+    environment:
+      HB_ENV: ${HB_ENV:-development}
+    secrets: [migrator, avery, jordan]
+    command: ["sh", "-ec", "alembic upgrade head && python -m app.seed"]
     depends_on:
       db:
         condition: service_healthy
@@ -25,6 +27,7 @@ services:
     build: ./backend
     environment:
       HB_ENV: ${HB_ENV:-development}
+      HB_ORIGIN: ${HB_ORIGIN:-}
     secrets: [runtime]
     depends_on:
       migrate:
@@ -45,9 +48,19 @@ services:
       - "127.0.0.1:${WEB_PORT:-5173}:5173"
     volumes:
       - ./web/src:/web/src:ro
+  browser:
+    profiles: [checks]
+    build: ./e2e
+    secrets: [avery, jordan]
+    volumes:
+      - ./artifacts:/artifacts
 volumes:
   pgdata:
 secrets:
+  avery:
+    file: ./.secrets/avery
+  jordan:
+    file: ./.secrets/jordan
   postgres:
     file: ./.secrets/postgres
   migrator:

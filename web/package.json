@@ -7,9 +7,10 @@
     "node": "24.x"
   },
   "scripts": {
+    "contract": "openapi-typescript http://api:8000/openapi.json --check -o src/schema.d.ts",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
-    "lint": "eslint src && prettier --check src *.ts *.json index.html",
+    "lint": "eslint src --ignore-pattern **/schema.d.ts && prettier --check src !src/schema.d.ts *.ts *.json index.html",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage"
   },
@@ -27,6 +28,7 @@
     "@vitest/coverage-v8": "^4.0.0",
     "eslint": "^9.39.0",
     "jsdom": "^27.0.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.5.0",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8.40.0",
