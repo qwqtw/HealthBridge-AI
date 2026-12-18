@@ -2,6 +2,15 @@
 
 This matrix translates typical role responsibilities into demonstrations a reviewer can inspect. The responsibilities reflect the project's target roles. The Phase 1 table links actual implementation evidence. The broader target matrix remains a plan until each gate is verified.
 
+## Phase 2 implementation evidence
+
+| Role and capability | Implementation | Verification and limits |
+| --- | --- | --- |
+| Digital health full-stack developer · authenticated React workflow | [Login](../web/src/Login.tsx), [typed API](../web/src/api.ts), [generated schema](../web/src/schema.d.ts) and [trend and provenance UI](../web/src/Workspace.tsx) | R02 · AC-02 · [component states](../web/src/Workspace.test.tsx) and [browser journey](../e2e/workspace.spec.ts) |
+| Health informatics and data engineering · observation semantics | [Measurement schema](../backend/migrations/versions/0002_workspace.py) and [deterministic fixture generation](../backend/app/seed.py) | R02 · H02 · [invalid-write checks](../backend/tests/constraints.py) and source fidelity. FHIR validation is deferred. |
+| Backend developer · session policy and least privilege | [Argon2id, expiration, revocation and auditing](../backend/app/auth.py) and [scoped queries](../backend/app/workspace.py) | R09 · H01, H08 · [independent API and database controls](../backend/tests/test_workspace.py) |
+| Healthcare QA engineer · reproduce failures and prevent regressions | [Combined verification](../scripts/verify.py) and [separate Chromium contexts](../e2e/workspace.spec.ts) | R08, R09 · T01, T02 and T04 · [run and screenshots](PHASE_2.md). No hosted CI claim. |
+
 ## Verified Phase 1 work
 
 | Target skills | Requirement and hazard | Implementation and test evidence |

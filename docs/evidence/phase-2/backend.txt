@@ -1,0 +1,39 @@
+Success: no issues found in 11 source files
+All checks passed!
+14 files already formatted
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /app/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 11 items
+
+tests/test_api.py::test_contract PASSED                                  [  9%]
+tests/test_api.py::test_safe_errors PASSED                               [ 18%]
+tests/test_api.py::test_configuration PASSED                             [ 27%]
+tests/test_api.py::test_secret PASSED                                    [ 36%]
+tests/test_workspace.py::test_authentication_and_revocation PASSED       [ 45%]
+tests/test_workspace.py::test_expiration_and_rotation PASSED             [ 54%]
+tests/test_workspace.py::test_https_policy PASSED                        [ 63%]
+tests/test_workspace.py::test_two_owners_and_concurrent_reads PASSED     [ 72%]
+tests/test_workspace.py::test_login_rate_limit PASSED                    [ 81%]
+tests/test_workspace.py::test_pages_filters_and_provenance PASSED        [ 90%]
+tests/test_workspace.py::test_same_connection_commit_and_rollback PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name               Stmts   Miss  Cover
+--------------------------------------
+app/__init__.py        0      0   100%
+app/auth.py          117      2    98%
+app/database.py       20      0   100%
+app/main.py           85      1    99%
+app/seed.py           34     34     0%
+app/workspace.py      61      0   100%
+--------------------------------------
+TOTAL                317     37    88%
+Required test coverage of 80% reached. Total coverage: 88.33%
+============================== 11 passed in 3.06s ==============================

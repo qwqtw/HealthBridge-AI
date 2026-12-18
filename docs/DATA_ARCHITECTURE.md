@@ -35,6 +35,10 @@ Use the following **proposed synthetic-demo defaults**, subject to review before
 - On deletion immediately revoke access, block outstanding work and invalidate grants. Purge content, indexes, drafts, decisions containing content, temporary exports and queued payload references within 24 hours. Restrict audit to minimal pseudonymous events for 90 days, then expire under a separate retention role. No silent administrative edits.
 - Keep encrypted staging backups for 7 days. Maintain a minimal deletion ledger outside the database restore boundary beyond the backup window, proposed 30 days. Persist a deletion intent there before acknowledging the request. If unavailable, deny local access, flag the pending intent for reconciliation and block restore cutover until the ledger is complete. Reapply deletions, invalidate all restored sessions and sharing grants, and rebuild derived data before reopening a restore. Verify with a deleted synthetic subject and a previously revoked grant. Never imply immediate erasure from backups.
 
+## Implemented P2 subset
+
+[Revision 0002](../backend/migrations/versions/0002_workspace.py) uses one account per personal workspace and distinct owner, workspace and subject UUIDs. A composite foreign key binds all three on each measurement. Final numeric readings use constrained decimal values, unit and terminology systems, instant or period, status, source identifiers, provenance and record timestamps. Only the migrator can seed measurements. The runtime can read its scoped rows only. Account and session lookup and write-only audit are separate from measurement policies. See [security limitations](PHASE_2.md).
+
 ## Measurement contract for future product phases
 
 Separate a person's stable internal subject ID from the login, workspace and source identity. Bind external identifiers by workspace, issuing system, identifier type and value through reviewed links. Record resource type, source base, logical ID and version separately from business identifiers. A conflicting identity blocks import.

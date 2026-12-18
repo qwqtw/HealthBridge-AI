@@ -1,6 +1,6 @@
 # Acceptance criteria and release decisions
 
-The [roadmap](DEVELOPMENT_ROADMAP.md) sequences delivery. This document defines observable pass conditions. The [test strategy](TEST_STRATEGY.md) is the source for test protocols and numerical targets. **AC-01 passed locally. AC-02 through AC-10 are unexecuted.**
+The [roadmap](DEVELOPMENT_ROADMAP.md) sequences delivery. This document defines observable pass conditions. The [test strategy](TEST_STRATEGY.md) is the source for test protocols and numerical targets. **AC-01 and AC-02 passed locally. AC-03 through AC-10 are unexecuted.**
 
 ## How to record a decision
 
@@ -43,6 +43,8 @@ A phase passes only when all mandatory checks and applicable earlier regressions
 - Build and test the locked React client under Node 24. Probe the API through its same-origin proxy. Verify safe errors, request IDs, structured redaction, OpenAPI, secret exclusions and repeatable container setup. Run both quality suites and validate the CI workflow. Record hosted CI execution separately.
 
 ### AC-02 — Access
+
+**Local review · pass · 17 December 2026.** Code `0df5088`, R02 and R09, H01 and H08. The [cold run](evidence/phase-2/verification.txt) passed T01 regression, T02 and the workspace subset of T04. Both owners saw 30 distinct records. The [follow-up backend run](evidence/phase-2/backend.txt) also passed with a deliberately conflicting database scope. [Browser tests](evidence/phase-2/browser.xml) passed with separate contexts. See [screenshots, failures corrected and untested areas](PHASE_2.md). No claim of external review or hosted CI execution.
 
 - Owner A can inspect a seeded measurement and its source in the browser. Owners A and B see only their own resources. Anonymous, expired, forged, CSRF-invalid and cross-workspace attempts expose no protected content and cause no unauthorized write.
 - Direct SQL under the runtime role with absent or wrong scope cannot read or insert protected rows. Reused connections do not inherit prior context. Authorized and denied operations produce minimal audit evidence. Logout invalidates the old session.

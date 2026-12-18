@@ -1,6 +1,6 @@
 # Development roadmap
 
-**Phase 1 passed local verification.** See the [walkthrough and evidence](PHASE_1.md). Hosted CI is unverified. P2–P10 remain planned pending review. Each phase has an independent test entry point, expected result and evidence package. Reuse earlier verified contracts and run only the services needed for the current test.
+**Phase 1 passed local verification.** See the [walkthrough and evidence](PHASE_1.md). Hosted CI is unverified. P2 introduces the [secure local workspace](PHASE_2.md). P3–P10 are planned only. Each phase has an independent test entry point, expected result and evidence package. Reuse earlier verified contracts and run only the services needed for the current test.
 
 ## Order and checkpoints
 
@@ -14,7 +14,7 @@ P3 + P5 → P9 professional review (optional)
 P5 + P6 + P8 → P10 private staging and recovery
 ```
 
-P2 demonstrates one protected measurement end to end. P3 completes the consumer import journey. P4–P8 build the eight-module portfolio. P9 can be omitted without blocking P10. P10 must also test P9 if sharing is enabled. Each phase inherits relevant earlier regression gates. Record the commit, versions, commands, actual results and limitations required by [acceptance criteria](ACCEPTANCE_CRITERIA.md). Close a phase only when all its mandatory gates pass.
+P2 demonstrates 30 protected readings per synthetic account. P3 completes the consumer import journey. P4–P8 build the eight-module portfolio. P9 can be omitted without blocking P10. P10 must also test P9 if sharing is enabled. Each phase inherits relevant earlier regression gates. Record the commit, versions, commands, actual results and limitations required by [acceptance criteria](ACCEPTANCE_CRITERIA.md). Close a phase only when all its mandatory gates pass.
 
 ## P0 — Blueprint and readiness
 
@@ -38,12 +38,14 @@ P2 demonstrates one protected measurement end to end. P3 completes the consumer 
 
 ## P2 — Protected personal workspace
 
-- **Deliverables.** React and TypeScript client, same-origin API client, development OIDC issuer, two synthetic owners, session lifecycle, personal workspace with one read-only synthetic measurement and source detail, access policy, forced row security and minimal audit trail.
-- **Dependencies.** P1, supported Node 24 toolchain and private development identity container.
-- **Technical concepts.** Authorization code flow, PKCE, session and CSRF protection, scoped database transactions, accessible navigation and typed API contracts.
+**Local checkpoint · 17 December 2026.** [AC-02 evidence](PHASE_2.md) records the passing cold-build and focused security checks for `0df5088`. Phase 3 awaits approval. No upload, ETL or new clinical workflow was added.
+
+- **Deliverables.** React and TypeScript client, same-origin API client, local Argon2id authentication, two synthetic owners, session lifecycle, read-only laboratory, vital-sign and wearable series and source detail, access policy, forced row security and minimal audit trail.
+- **Dependencies.** P1, Node 24, local account secrets, PostgreSQL and pinned Chromium tests. External OIDC remains deferred.
+- **Technical concepts.** Password hashing, role and owner checks, session and CSRF protection, scoped database transactions, accessible navigation and typed API contracts.
 - **Verification.** T02 and the sign-in portion of T04. Read the seeded measurement in the browser and confirm its source. Authenticate both users, swap IDs, reuse pooled connections after failures, submit an invalid CSRF token, expire a session and sign out.
 - **Acceptance.** AC-02. Both owners can use their own space. Every unauthorized probe fails without disclosing another owner's data.
-- **Completion.** Retain the policy matrix, audit sample and browser results. Session and permission checks are reusable by subsequent modules.
+- **Completion.** Retain the policy matrix, correlated audit assertions and browser results without disclosing tokens. Session and permission checks are reusable by subsequent modules.
 
 ## P3 — First end-to-end consumer record
 

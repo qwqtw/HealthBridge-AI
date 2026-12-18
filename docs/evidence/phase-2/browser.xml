@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="2.595392">
+<testsuite name="workspace.spec.ts" timestamp="2026-12-18T01:42:26.039Z" hostname="" tests="2" failures="0" skipped="0" time="2.101" errors="0">
+<testcase name="signed out, login, API-backed trends, source details and revocation" classname="workspace.spec.ts" time="1.108">
+</testcase>
+<testcase name="separate browser sessions cannot open one another&apos;s records" classname="workspace.spec.ts" time="0.993">
+</testcase>
+</testsuite>
+</testsuites>

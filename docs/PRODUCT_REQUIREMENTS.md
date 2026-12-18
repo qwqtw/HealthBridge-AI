@@ -25,7 +25,7 @@ These configurations share contracts and a codebase. They do not require separat
 
 ## Earliest demonstration
 
-P1 connects the React status screen through the API to a migrated database. P2 pairs identity and isolation with one read-only synthetic measurement and its source, exercised from browser to database. P3 adds import and the full history journey. Keep P2 small enough to demonstrate the product before building automation or inference.
+P1 connects the React status screen through the API to a migrated database. P2 pairs identity and isolation with longitudinal lab, vital-sign and wearable series and their sources, exercised from browser to database. P3 adds import and the full history journey. Keep P2 small enough to demonstrate the product before building automation or inference.
 
 ## A demonstrable journey
 
@@ -59,6 +59,16 @@ The IDs below are stable. A feature becomes demonstrable only after its [accepta
 - **Accessibility** means a keyboard user can operate the main journeys, read values without a chart and recover from validation errors. Check focus, labels, status announcements and contrast against selected [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/). A scan alone cannot establish conformance.
 - **Safety** means users can distinguish source, calculation, draft and abstention. A failed model, validator or optional module must leave existing authorized records readable.
 - **Quality evidence** includes negative controls, latency distributions under a declared load, recovery timings and confidence intervals. [Test strategy](TEST_STRATEGY.md) defines the experiments. Targets are provisional engineering decisions, with no measured results in Phase 0.
+
+## Phase 2 traceability
+
+| Requirement | Implemented boundary | Failure checks and job evidence |
+| --- | --- | --- |
+| R02 · M2 | [Owner dashboard](../web/src/Workspace.tsx) and [measurement API](../backend/app/workspace.py) for 30 readings per synthetic owner | H01, H02, H12 · AC-02 · T02 and T04 · [Chromium journeys](../e2e/workspace.spec.ts) |
+| R09 · M2, M8 | [Authentication and audit](../backend/app/auth.py), [row policies](../backend/migrations/versions/0002_workspace.py) | H01, H08 · AC-02 · T02 · [session, permission and pool tests](../backend/tests/test_workspace.py) |
+| R08 · M8 | [Combined verification](../scripts/verify.py) keeps all foundation checks and adds browser and database assertions | H09–H11 · AC-01 and AC-02 · [technical evidence](PHASE_2.md) |
+
+P2 implements a protected read path only. Imports, corrections, date filtering, export and deletion remain P3 work. See [job skills evidence](SKILLS_COVERAGE_MATRIX.md).
 
 ## Phase 1 traceability
 

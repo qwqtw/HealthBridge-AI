@@ -1,0 +1,143 @@
+Local Compose secrets ready.
+Disposable project hbcheckedcd74ec7ebb
+f
+f
+Empty database confirmed
+Alembic upgrade head
+t
+Alembic downgrade base
+f
+Alembic upgrade head
+0002
+Python 3.13.18
+v24.24.0
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)
+Denied CREATE SCHEMA forbidden
+Denied CREATE TABLE app.forbidden(id int)
+Denied CREATE TABLE public.forbidden(id int)
+Denied CREATE TEMP TABLE forbidden(id int)
+Denied ALTER TABLE public.alembic_version ADD COLUMN forbidden int
+Denied DELETE FROM public.alembic_version
+Runtime revision read and role restrictions passed
+warning: `uv audit` is experimental and may change without warning. Pass `--preview-features audit-command` to disable this warning.
+Resolved 46 packages in 0.94ms
+Found no known vulnerabilities and no adverse project statuses in 45 packages
+All checks passed!
+14 files already formatted
+Success: no issues found in 11 source files
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /app/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 11 items
+
+tests/test_api.py::test_contract PASSED                                  [  9%]
+tests/test_api.py::test_safe_errors PASSED                               [ 18%]
+tests/test_api.py::test_configuration PASSED                             [ 27%]
+tests/test_api.py::test_secret PASSED                                    [ 36%]
+tests/test_workspace.py::test_authentication_and_revocation PASSED       [ 45%]
+tests/test_workspace.py::test_expiration_and_rotation PASSED             [ 54%]
+tests/test_workspace.py::test_https_policy PASSED                        [ 63%]
+tests/test_workspace.py::test_two_owners_and_concurrent_reads PASSED     [ 72%]
+tests/test_workspace.py::test_login_rate_limit PASSED                    [ 81%]
+tests/test_workspace.py::test_pages_filters_and_provenance PASSED        [ 90%]
+tests/test_workspace.py::test_same_connection_commit_and_rollback PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name               Stmts   Miss  Cover
+--------------------------------------
+app/__init__.py        0      0   100%
+app/auth.py          117      2    98%
+app/database.py       20      0   100%
+app/main.py           85      1    99%
+app/seed.py           34     34     0%
+app/workspace.py      61      0   100%
+--------------------------------------
+TOTAL                317     37    88%
+Required test coverage of 80% reached. Total coverage: 88.33%
+============================== 11 passed in 3.04s ==============================
+found 0 vulnerabilities
+
+> healthbridge-web@0.1.0 contract
+> openapi-typescript http://api:8000/openapi.json --check -o src/schema.d.ts
+
+✨ openapi-typescript 7.13.0
+
+> healthbridge-web@0.1.0 lint
+> eslint src --ignore-pattern **/schema.d.ts && prettier --check src !src/schema.d.ts *.ts *.json index.html
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> healthbridge-web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> healthbridge-web@0.1.0 test
+> vitest run --coverage
+
+
+ RUN  v4.1.12 /web
+      Coverage enabled with v8
+
+ ✓ src/Status.test.tsx (2 tests) 162ms
+ ✓ src/Workspace.test.tsx (4 tests) 352ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  01:42:18
+   Duration  937ms (transform 163ms, setup 0ms, import 310ms, tests 514ms, environment 527ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-----------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+---------------|---------|----------|---------|---------|-----------------------
+All files      |   88.64 |    73.55 |   89.85 |   90.68 |
+ Login.tsx     |   86.66 |    57.14 |     100 |   86.66 | 36-37
+ Status.tsx    |     100 |    94.73 |     100 |     100 | 40
+ Workspace.tsx |   88.54 |    72.83 |   88.23 |    92.1 | ...77-278,320,433,454
+ api.ts        |   66.66 |    57.14 |      75 |   63.63 | 32-35
+---------------|---------|----------|---------|---------|-----------------------
+
+> healthbridge-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.34 kB │ gzip:  0.25 kB
+dist/assets/style-D4A4U4Ja.css        1.70 kB │ gzip:  0.81 kB
+dist/assets/workspace-BHvWB2HB.css    6.48 kB │ gzip:  2.27 kB
+dist/assets/index-CXqtC6Oa.js       238.93 kB │ gzip: 75.33 kB
+✓ built in 511ms
+Ten invalid measurement writes rejected by constraints
+Verified Argon2id and correlated audit entries for access and denials
+Running 2 tests using 1 worker
+
+[1/2] workspace.spec.ts:21:5 › signed out, login, API-backed trends, source details and revocation
+[2/2] workspace.spec.ts:62:5 › separate browser sessions cannot open one another's records
+  2 passed (2.6s)
+127.0.0.1:32781
+127.0.0.1:32780
+http://127.0.0.1:32781 HTTP 200 after 0.09s
+http://127.0.0.1:32781/openapi.json HTTP 200 after 0.02s
+http://127.0.0.1:32780/health/live HTTP 200 after 0.01s
+http://127.0.0.1:32781/health/ready HTTP 200 after 0.01s
+http://127.0.0.1:32780/not-a-route HTTP 404 after 0.00s
+95165381
+Stopping PostgreSQL
+http://127.0.0.1:32780/health/ready HTTP 503 after 3.33s
+http://127.0.0.1:32780/health/live HTTP 200 after 0.00s
+http://127.0.0.1:32781/health/ready HTTP 503 after 3.32s
+Restoring PostgreSQL
+http://127.0.0.1:32780/health/ready HTTP 200 after 0.01s
+http://127.0.0.1:32781/health/ready HTTP 200 after 0.00s
+95165381
+PASS T01/T02: migrations, permissions, quality, identity, isolation, browser, outage and recovery

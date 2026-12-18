@@ -10,7 +10,7 @@ The [requirements](PRODUCT_REQUIREMENTS.md) define the actors. [Data architectur
 flowchart LR
     U["Consumer or granted reviewer"] -->|HTTPS| UI["React UI, same origin"]
     UI -->|Session and CSRF token| API["FastAPI and policy checks"]
-    API <-->|OIDC code flow| IDP["Identity provider"]
+    API -.->|Future OIDC| IDP["Identity provider"]
     API -->|Scoped transaction| DB[("PostgreSQL")]
     API -->|Rate counters only| REDIS[("Redis")]
     W["Python worker"] -->|Claim, lease, finish| DB
@@ -45,7 +45,8 @@ Begin with `backend/` for the Python project and tests, `web/` for the client, `
 
 - In P1 expose only `GET /health/live` for process health and `GET /health/ready` for a bounded runtime database query and compatible migration revision. Return minimal status. Do not use a database failure to force a process restart.
 - From P2 use versioned JSON under `/api/v1` with an OpenAPI-derived TypeScript client. Stable cursor order uses observation time plus ID. Validate ranges and page limits. Invalid fields yield safe errors with a reason code and correlation ID. Use 401 for no session, 404 for inaccessible objects, 409 for conflicting reuse or stale version, 422 for invalid input and 503 for unavailable required services.
-- OIDC authorization code with PKCE terminates at the backend. Validate issuer, audience, signature, time, nonce, state and exact redirect. Bind issuer plus subject to a local actor. Rotate opaque sessions after sign-in, expire them server-side and invalidate on logout. Cookies use HttpOnly, Secure and SameSite. Require origin checks and anti-CSRF tokens for mutations. Keep bearer tokens outside browser storage.
+- In P2 local Argon2id verification and PostgreSQL sessions implement the [workspace trust boundary](PHASE_2.md). The developer status screen now lives at `/status`.
+- For a future identity provider, terminate OIDC authorization code with PKCE at the backend. Validate issuer, audience, signature, time, nonce, state and exact redirect. Bind issuer plus subject to a local actor. Rotate opaque sessions after sign-in, expire them server-side and invalidate on logout. Cookies use HttpOnly, Secure and SameSite. Require origin checks and anti-CSRF tokens for mutations. Keep bearer tokens outside browser storage.
 - M2 resolves the resource and permission for the authenticated actor. M8 sets transaction-local workspace and actor context. Enforce application permissions plus database policies. A workspace ID in a path or event is a lookup hint only. Recheck access on retries, retrieval, draft display and downloads. Serialize revocation and protected writes against the same grant version.
 - A synchronous mutation, its audit entry and any required outbox event commit together. Store idempotency keys scoped to actor, workspace and operation, with a request digest. Replay identical submissions, reject changed bodies and enforce source uniqueness independently. For asynchronous submissions return 202 and an authorized status location after commit. Never treat acceptance as completion.
 - P3 handles bounded CSV synchronously. P4 adds outbox delivery. P5 exchange and P8 generation use worker jobs, outside database locks. Critical services enforce timeouts and bounded concurrency. Admission controls reject excess work. Check dependency health only for the affected route.

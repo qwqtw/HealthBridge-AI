@@ -1,13 +1,13 @@
 # Test strategy and evaluation protocol
 
-T01 is implemented in the [isolated verification script](../scripts/verify.py). The [Phase 1 walkthrough](PHASE_1.md) records its evidence and boundaries. T02–T10 and model thresholds remain planned. Use [acceptance criteria](ACCEPTANCE_CRITERIA.md) to decide what can be released and the [risk register](RISK_AND_SAFETY.md) to prioritize negative cases.
+T01 is implemented in the [isolated verification script](../scripts/verify.py). The [Phase 1 walkthrough](PHASE_1.md) records its evidence and boundaries. T02 and the workspace portion of T04 run in the same script. See [Phase 2](PHASE_2.md) for the tested subset. Later gates and model thresholds remain planned. Use [acceptance criteria](ACCEPTANCE_CRITERIA.md) to decide what can be released and the [risk register](RISK_AND_SAFETY.md) to prioritize negative cases.
 
 ## Test layers and execution
 
 | Suite | Exercise | Oracle and retained evidence |
 | --- | --- | --- |
 | T01 Foundation | React status states, API error contract, logging redaction, same-origin proxy, fresh checkout, locked install, formatting, static types, migration from empty and prior schema, readiness, dependency outage and recovery | Linux CI logs, migration revision, response assertions, redacted setup transcript |
-| T02 Access | Real OIDC login and logout, forged or expired session, CSRF, actor A against B, policy with missing context, direct SQL under runtime role, pooled connection reuse | Actor × action × resource decision table, denied read and write checks, minimal audit events |
+| T02 Access | Real Argon2id login and server-side logout, forged or expired session, CSRF, actor A against B, policy with missing context, direct SQL under runtime role, pooled connection reuse | Actor × action × resource decision table, denied read and write checks, minimal audit events |
 | T03 Ingestion | Golden CSV, late correction, changed hash, duplicates, absent values, malformed file, parser limits, Unicode, offset and unit properties, concurrent replay | Independently computed expected rows, exact decimal invariants, reconciled counts and transaction rollback |
 | T04 Product | Component and browser tests for import, filters, chart/table equality, source, export, deletion, empty and unavailable states | Contract diff, Playwright trace using synthetic fixtures, keyboard and accessibility review |
 | T05 Automation | Fake clock for transitions, two real workers, forced crashes, lease expiry, duplicate delivery, exhausted retries, replay, Redis loss and conflicting human decisions | Attempt history, fenced stale result, one effect per key, no stuck or silently lost work |
@@ -17,7 +17,7 @@ T01 is implemented in the [isolated verification script](../scripts/verify.py). 
 | T09 Privacy | Sentinel strings in rejected inputs and exceptions, logging, grant expiry, revocation during work, retention, deletion and restored tombstones | Redaction scan, access race tests, timed purge proof and negative post-restore lookup |
 | T10 Operations | Dependency and container scans, load, alert drill, failed rollout, rollback, point-in-time restore and recovery | Immutable image digest, findings with disposition, timings, workload manifest and recovery transcript |
 
-Use pytest and property tests for pure transformations and state machines. Use independent expected fixtures, not output copied from the mapper. Exercise actual PostgreSQL for constraints, locks and row policies. Use fakes for deterministic unit faults and real services for integration evidence. Generated API types must match committed contracts. Run browser journeys against the built client and the actual API.
+Use pytest and property tests for pure transformations and state machines. Use independent expected fixtures, not output copied from the mapper. Exercise actual PostgreSQL for constraints, locks and row policies. Use fakes for deterministic unit faults and real services for integration evidence. The protected page currently has local authentication. Test OIDC separately if introduced. Generated API types must match committed contracts. Run browser journeys against the built client and the actual API.
 
 ### CI policy
 

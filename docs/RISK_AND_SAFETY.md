@@ -2,7 +2,7 @@
 
 **Intended use** is personal record organization, source inspection and workflow demonstration on approved synthetic examples. Descriptive analytics explain data. Offline experiments quantify technical performance. The system does not diagnose, triage, estimate a user's disease risk, recommend treatment, issue emergency alerts or make clinical decisions. A trained human reviewing a draft does not extend this intended use.
 
-This is a design-stage risk register. Priorities reflect plausible consequence and exposure. Probability has not been measured. Only the controls in the Phase 1 review below have implementation evidence. This document makes no regulatory classification, privacy certification or claim of clinical validation. Real-data use would require a separate intended-use, jurisdiction, privacy, security and clinical assurance assessment.
+This is a design-stage risk register. Priorities reflect plausible consequence and exposure. Probability has not been measured. The Phase 1 and Phase 2 control reviews distinguish implemented controls from later design goals. This document makes no regulatory classification, privacy certification or claim of clinical validation. Real-data use would require a separate intended-use, jurisdiction, privacy, security and clinical assurance assessment.
 
 ## Safety invariants
 
@@ -31,6 +31,16 @@ This is a design-stage risk register. Priorities reflect plausible consequence a
 | H11 · High · Supply chain | A malicious archive, dependency or model introduces code execution or license exposure. | Approved manifests, bounded plain-text formats, pinned digests, dependency and image scans, safe weight formats and disabled remote model code. | Reject or isolate the artifact and rebuild from reviewed inputs. Upstream compromise remains possible. T01, T03, T08, T10. |
 | H12 · High · Product | A chart, stale draft or inaccessible cue obscures uncertainty and users over-trust the result. | Plain labels, collection and issue times, table equivalent, keyboard access and visible withdrawn states. | Suppress stale summaries and provide a source-only view. Usability still needs observation. T04, T08. |
 
+## Phase 2 control review
+
+| Hazard | Evidence under AC-02 | Residual risk and response |
+| --- | --- | --- |
+| H01 · Broken access control | Session-derived owner, workspace and subject filters plus forced RLS. [Tests](../backend/tests/test_workspace.py) exercise conflicting scopes, concurrent owners and reuse of one connection after commit and rollback. | The runtime can set custom PostgreSQL settings. Compromise of the service or arbitrary SQL execution can defeat this trust boundary. Preserve parameter binding and role separation. Stop the workspace on suspected leakage. |
+| H08 · Credentials and traces | Argon2id, random opaque cookies, exact origin and CSRF checks, expiry, revocation, authenticated reads with an insert-only audit trail. [Negative tests](../backend/tests/test_workspace.py) check log fields and invalid requests. | Local HTTP is restricted to development. A privileged host administrator can access secret files. No external identity recovery, MFA, scheduled audit purge or tamper-proof storage. Never reuse this stack for real data. |
+| H02 and H12 · Misleading observations | [Composite ownership, coded units and constraints](../backend/migrations/versions/0002_workspace.py), [synthetic fixtures](../backend/app/seed.py) and a browser assertion comparing source details to API output. | Fixture semantics do not validate third-party mappings. The chart groups matching source and method and shows at most 12 recent observations. No interpretation or clinical decision follows. |
+
+See [Phase 2 limitations](PHASE_2.md) before widening access.
+
 ## Phase 1 control review
 
 | Hazard | Control and test | Residual exposure |
@@ -46,7 +56,7 @@ See the [Phase 1 decision](PHASE_1.md) for results. All wider mitigations below 
 
 | Boundary | Required controls |
 | --- | --- |
-| Browser and identity | Follow [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html) and [OAuth security guidance](https://www.rfc-editor.org/rfc/rfc9700.html). Use code flow, PKCE, CSRF protection, secure server sessions and restrictive content security policy. No tokens in local storage. Rate-limit login at the issuer. |
+| Browser and identity | For future federated deployments follow [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html) and [OAuth security guidance](https://www.rfc-editor.org/rfc/rfc9700.html). Use code flow, PKCE, CSRF protection, secure server sessions and restrictive content security policy. No tokens in local storage. Rate-limit login at the issuer. |
 | Data and audit | Restrict storage to private networks. Encrypt managed storage, backups and transport. Keep keys in a secret store and prevent credential output. Record successful and denied access, data edits, exports, reviews, grant changes, workflow replay and safety configuration changes. Bound audit readers and audit their access. |
 | Logs and traces | Follow [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Omit bodies, query strings with values, tokens, authorization headers, cookies, prompts, evidence text and user identifiers from telemetry. Treat exception messages and validation diagnostics as sensitive inputs. |
 | Model and retrieval | [OWASP prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) motivates defense in depth. Treat a report as untrusted data. Restrict retrieval to exact authorized versions. Never let a prompt choose a tenant or tool. Keep a default-off server-side release switch tied to model, prompt, guard and corpus versions. |
