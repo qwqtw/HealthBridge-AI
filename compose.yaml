@@ -1,0 +1,56 @@
+name: healthbridge
+services:
+  db:
+    image: postgres:17-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+    environment:
+      POSTGRES_DB: healthbridge
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+    secrets: [postgres, migrator, runtime]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "healthbridge"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    build: ./backend
+    secrets: [migrator]
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build: ./backend
+    environment:
+      HB_ENV: ${HB_ENV:-development}
+    secrets: [runtime]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=5)"]
+      interval: 3s
+      timeout: 6s
+      retries: 20
+  web:
+    build: ./web
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
+    volumes:
+      - ./web/src:/web/src:ro
+volumes:
+  pgdata:
+secrets:
+  postgres:
+    file: ./.secrets/postgres
+  migrator:
+    file: ./.secrets/migrator
+  runtime:
+    file: ./.secrets/runtime

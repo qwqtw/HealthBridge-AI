@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #162e40;
+  background: #f4f7f9;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dce5e9;
+}
+.bar,
+footer,
+.row,
+.summary,
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bar {
+  max-width: 1120px;
+  padding: 20px 24px;
+  margin: auto;
+}
+.brand {
+  font-weight: 730;
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
+a {
+  font-size: 14px;
+  color: #006b5d;
+  text-underline-offset: 4px;
+}
+main {
+  max-width: 800px;
+  padding: 0 22px;
+  margin: clamp(45px, 10vh, 100px) auto;
+}
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  font-weight: 750;
+  color: #00705e;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -1.8px;
+  margin: 5px 0 26px;
+}
+section {
+  border: 1px solid #d9e3e8;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #18394c08;
+}
+.summary,
+.row {
+  padding: 26px 30px;
+  flex-wrap: wrap;
+}
+.summary {
+  background: #fff4df;
+}
+.summary[data-healthy="true"] {
+  background: #e0f6ed;
+  color: #005d4e;
+}
+.summary:not([data-healthy]) {
+  background: #edf2f6;
+}
+h2 {
+  font-size: 19px;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+.row {
+  border-top: 1px solid #dee8ec;
+}
+button {
+  background: #163748;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font: 600 14px system-ui;
+  padding: 12px 17px;
+  cursor: pointer;
+}
+button:hover {
+  background: #205267;
+}
+button:disabled {
+  opacity: 0.65;
+}
+code,
+footer {
+  color: #506675;
+  font-size: 14px;
+}
+code {
+  display: block;
+  margin-top: 5px;
+}
+.state {
+  font-size: 14px;
+  font-weight: 650;
+  color: #805417;
+}
+.state:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8px;
+}
+.state[data-state="Available"] {
+  color: #006a55;
+}
+footer {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+@media (max-width: 540px) {
+  .summary,
+  .row {
+    padding: 20px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .bar {
+    padding: 15px;
+  }
+  .state,
+  code {
+    font-size: 12px;
+  }
+}
